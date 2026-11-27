@@ -13,3 +13,5 @@ define('HORA_FECHAMENTO', '18:00');
 define('INTERVALO_MIN',   30);   
 
 date_default_timezone_set('America/Sao_Paulo');
+
+define('TOKEN_SEGREDO', 'smartbarber#J7d!pQ2vL9sXw4TmZc8Rb');

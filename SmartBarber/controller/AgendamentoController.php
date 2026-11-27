@@ -17,6 +17,12 @@ class AgendamentoController extends Controller
         if ($idBarbearia && Barbearia::estaAtiva($idBarbearia)) {
             $servicos  = Servico::listar($idBarbearia);
             $barbeiros = Usuario::listarBarbeiros($idBarbearia);
+            if ($idServico && !Servico::buscar($idServico, $idBarbearia)) {
+                $idServico = 0;
+            }
+            if ($idBarbeiro && !Usuario::barbeiroDaBarbearia($idBarbeiro, $idBarbearia)) {
+                $idBarbeiro = 0;
+            }
             if ($idServico && $idBarbeiro && data_valida($data) && $data >= date('Y-m-d')) {
                 $horarios = Agendamento::horariosLivres($idBarbearia, $idBarbeiro, $idServico, $data);
             }
@@ -68,4 +74,36 @@ class AgendamentoController extends Controller
         flash($ok ? 'success' : 'danger', $ok ? 'Agendamento cancelado.' : 'Não foi possível cancelar.');
         $this->redirecionar('agendamento/meus');
     }
+
+        // ----- BARBEIRO e DONO -----
+
+        public function agenda(): void
+        {
+            $u = $this->exigir(['barbeiro', 'dono']);
+            $data = $_GET['data'] ?? date('Y-m-d');
+            if (!data_valida($data)) {
+                $data = date('Y-m-d');
+            }
+            $idBarbeiro = $u['perfil'] === 'barbeiro' ? $u['id'] : null;   // barbeiro só vê a própria agenda
+    
+            $this->view('agendamento/agenda', [
+                'data'         => $data,
+                'agendamentos' => Agendamento::agenda($u['id_barbearia'], $data, $idBarbeiro),
+            ]);
+        }
+    
+        public function status(): void
+        {
+            $u = $this->exigir(['barbeiro', 'dono']);
+            $this->somentePost();
+    
+            $novo = $_POST['status'] ?? '';
+            $data = $_POST['data'] ?? date('Y-m-d');
+            if (in_array($novo, ['concluido', 'cancelado'], true)) {
+                $idBarbeiro = $u['perfil'] === 'barbeiro' ? $u['id'] : null;
+                $ok = Agendamento::mudarStatus((int)($_POST['id'] ?? 0), $novo, $u['id_barbearia'], $idBarbeiro);
+                flash($ok ? 'success' : 'danger', $ok ? 'Agendamento atualizado.' : 'Não foi possível atualizar.');
+            }
+            $this->redirecionar('agendamento/agenda&data=' . $data);
+        }
 }

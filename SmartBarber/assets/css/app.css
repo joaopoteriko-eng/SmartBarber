@@ -1,0 +1,104 @@
+:root {
+    --bb-ouro: #c9a24b;
+    --bb-ouro-claro: #dbb85f;
+    --bb-ouro-escuro: #a8842f;
+    --bb-fundo: #15110e;
+    --bb-card: #211b17;
+    --bb-texto-escuro: #1a1410;
+}
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: var(--bb-fundo);
+    --bs-body-color: #efe9df;
+    --bs-link-color-rgb: 201, 162, 75;
+    --bs-link-hover-color-rgb: 219, 184, 95;
+}
+
+/* Fundo: listras sutis lembrando o piso/azulejo de barbearia + brilho dourado no topo */
+body {
+    background-color: var(--bb-fundo);
+    background-image:
+        radial-gradient(circle at 15% 0%, rgba(201, 162, 75, .14), transparent 45%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, .025) 0 14px, transparent 14px 28px);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Títulos com ar de barbearia clássica */
+h1, h2, h3, .navbar-brand {
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* Barra de topo */
+.navbar-barbearia {
+    background-color: #0f0c0a !important;
+    border-bottom: 2px solid var(--bb-ouro);
+}
+.navbar-brand { letter-spacing: .5px; color: var(--bb-ouro) !important; }
+.navbar .nav-link:hover { color: var(--bb-ouro-claro); }
+
+/* Faixa de poste de barbeiro */
+.poste {
+    height: 8px;
+    background: repeating-linear-gradient(45deg,
+        #b3262e 0 14px, #f4f1ea 14px 28px, #1f4e8c 28px 42px, #f4f1ea 42px 56px);
+}
+
+/* Cartões */
+.card {
+    background-color: var(--bb-card);
+    border: 1px solid rgba(201, 162, 75, .25);
+}
+
+/* Banner de boas-vindas */
+.hero {
+    background: linear-gradient(120deg, #2e241d 0%, #1b1511 100%);
+    border: 1px solid rgba(201, 162, 75, .3);
+    border-left: 6px solid var(--bb-ouro);
+}
+.hero-sub { color: var(--bb-ouro); letter-spacing: 2px; }
+
+/* Cartões do painel */
+.card-painel { transition: transform .15s ease, border-color .15s ease; }
+.card-painel:hover { transform: translateY(-4px); border-color: var(--bb-ouro); }
+.icone-card { font-size: 2.2rem; line-height: 1; }
+
+/* Botões: dourado no lugar do preto */
+.btn-dark {
+    --bs-btn-color: var(--bb-texto-escuro);
+    --bs-btn-bg: var(--bb-ouro);
+    --bs-btn-border-color: var(--bb-ouro);
+    --bs-btn-hover-color: var(--bb-texto-escuro);
+    --bs-btn-hover-bg: var(--bb-ouro-claro);
+    --bs-btn-hover-border-color: var(--bb-ouro-claro);
+    --bs-btn-active-color: var(--bb-texto-escuro);
+    --bs-btn-active-bg: var(--bb-ouro-escuro);
+    --bs-btn-active-border-color: var(--bb-ouro-escuro);
+    font-weight: 600;
+}
+.btn-outline-dark {
+    --bs-btn-color: var(--bb-ouro);
+    --bs-btn-border-color: var(--bb-ouro);
+    --bs-btn-hover-color: var(--bb-texto-escuro);
+    --bs-btn-hover-bg: var(--bb-ouro);
+    --bs-btn-hover-border-color: var(--bb-ouro);
+    --bs-btn-active-color: var(--bb-texto-escuro);
+    --bs-btn-active-bg: var(--bb-ouro-escuro);
+    --bs-btn-active-border-color: var(--bb-ouro-escuro);
+}
+.text-dark { color: #efe9df !important; }
+
+/* Campos de formulário */
+.form-control:focus, .form-select:focus {
+    border-color: var(--bb-ouro);
+    box-shadow: 0 0 0 .2rem rgba(201, 162, 75, .25);
+}
+
+/* Rodapé */
+.rodape { color: #8d8478; font-size: .85rem; }
+
+/* Calendário (flatpickr) combinando com o tema */
+.flatpickr-calendar { border: 1px solid rgba(201, 162, 75, .4); }
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover { background: var(--bb-ouro); border-color: var(--bb-ouro); color: var(--bb-texto-escuro); }
+.flatpickr-day.today { border-color: var(--bb-ouro); }

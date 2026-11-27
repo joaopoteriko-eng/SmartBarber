@@ -15,12 +15,14 @@ class Servico
         return $st->fetch() ?: null;
     }
 
-    public static function criar(int $idBarbearia, string $descricao, float $preco, int $duracao): void
+    public static function criar(int $idBarbearia, string $descricao, float $preco, int $duracao): int
     {
-        $st = Database::conectar()->prepare(
+        $pdo = Database::conectar();
+        $st = $pdo->prepare(
             'INSERT INTO servicos (id_barbearia, descricao, preco_base, duracao_min) VALUES (?, ?, ?, ?)'
         );
         $st->execute([$idBarbearia, $descricao, $preco, $duracao]);
+        return (int)$pdo->lastInsertId();
     }
 
     public static function atualizar(int $id, int $idBarbearia, string $descricao, float $preco, int $duracao): void

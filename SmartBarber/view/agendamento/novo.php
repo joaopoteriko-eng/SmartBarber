@@ -1,7 +1,10 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/themes/dark.css">
+
 <h1 class="h3 mb-3">Agendar horário</h1>
 
 <!-- Passo 1: escolher barbearia, serviço, barbeiro e data (GET) -->
-<form method="get" action="<?= BASE_URL ?>/index.php" class="card card-body mb-4">
+<form method="get" action="<?= BASE_URL ?>/index.php" class="card card-body mb-4" id="form-busca">
     <input type="hidden" name="url" value="agendamento/novo">
     <div class="row g-3">
         <div class="col-md-3">
@@ -39,8 +42,8 @@
         </div>
         <div class="col-md-3">
             <label for="data" class="form-label">Data</label>
-            <input type="date" id="data" name="data" class="form-control" min="<?= date('Y-m-d') ?>"
-                   value="<?= e($sel['data']) ?>">
+            <input type="text" id="data" name="data" class="form-control" placeholder="Escolha a data"
+                   autocomplete="off" value="<?= e($sel['data']) ?>">
         </div>
     </div>
     <button type="submit" class="btn btn-dark mt-3 align-self-start">
@@ -81,3 +84,28 @@
         </div>
     <?php endif; ?>
 <?php endif; ?>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/pt.js"></script>
+<script>
+    // Calendário em português: mostra d/m/Y para o usuário e envia AAAA-MM-DD para o servidor
+    const calendario = flatpickr('#data', {
+        locale: 'pt',
+        minDate: 'today',
+        dateFormat: 'Y-m-d',
+        altInput: true,
+        altFormat: 'd/m/Y',
+        disableMobile: true
+    });
+    // liga o <label> ao campo visível (acessibilidade)
+    calendario.altInput.id = 'data_visivel';
+    document.querySelector('label[for="data"]').setAttribute('for', 'data_visivel');
+
+    // Ao trocar a barbearia, recarrega a página com os serviços e barbeiros dela
+    document.getElementById('barbearia').addEventListener('change', function () {
+        const form = document.getElementById('form-busca');
+        form.querySelector('#servico').value = '';
+        form.querySelector('#barbeiro').value = '';
+        form.submit();
+    });
+</script>

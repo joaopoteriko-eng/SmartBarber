@@ -1,5 +1,8 @@
 <div class="row justify-content-center">
     <div class="col-md-6">
+        <a href="<?= url('auth/login') ?>" class="text-decoration-none text-dark d-inline-block mb-3">
+            <span aria-hidden="true">&larr;</span> Voltar para o login
+        </a>
         <h1 class="h3 mb-3">Criar conta de cliente</h1>
         <form method="post" action="<?= url('auth/registrar') ?>" class="card card-body">
             <?= csrf_campo() ?>

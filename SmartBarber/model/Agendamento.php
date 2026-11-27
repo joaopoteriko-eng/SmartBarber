@@ -110,4 +110,60 @@ class Agendamento
         $st->execute([$id, $idCliente]);
         return $st->rowCount() > 0;
     }
+
+        // Agenda do dia da barbearia (dono vê todos; barbeiro passa o seu id e vê só os dele)
+        public static function agenda(int $idBarbearia, string $data, ?int $idBarbeiro = null): array
+        {
+            $sql = "SELECT a.id_agendamento, a.data_hora_marcada, a.status, a.desconto, a.valor_final,
+                           c.nome AS cliente, b.nome AS barbeiro, s.descricao AS servico
+                      FROM agendamentos a
+                      JOIN usuarios c ON c.id_usuario = a.id_cliente
+                      JOIN usuarios b ON b.id_usuario = a.id_barbeiro
+                      JOIN servicos s ON s.id_servico = a.id_servico
+                     WHERE a.id_barbearia = ? AND DATE(a.data_hora_marcada) = ?";
+            $params = [$idBarbearia, $data];
+            if ($idBarbeiro !== null) {
+                $sql .= ' AND a.id_barbeiro = ?';
+                $params[] = $idBarbeiro;
+            }
+            $st = Database::conectar()->prepare($sql . ' ORDER BY a.data_hora_marcada');
+            $st->execute($params);
+            return $st->fetchAll();
+        }
+    
+        // Dono/barbeiro concluem ou cancelam (RN-05: sempre dentro da própria barbearia)
+        public static function mudarStatus(int $id, string $status, int $idBarbearia, ?int $idBarbeiro = null): bool
+        {
+            $sql = "UPDATE agendamentos SET status = ?
+                     WHERE id_agendamento = ? AND id_barbearia = ? AND status = 'agendado'";
+            $params = [$status, $id, $idBarbearia];
+            if ($idBarbeiro !== null) {
+                $sql .= ' AND id_barbeiro = ?';
+                $params[] = $idBarbeiro;
+            }
+            $st = Database::conectar()->prepare($sql);
+            $st->execute($params);
+            return $st->rowCount() > 0;
+        }
+    
+        // RF-06: resumo financeiro do mês (só atendimentos concluídos), agrupado por serviço
+        public static function resumoMensal(int $idBarbearia, string $mes): array
+        {
+            $inicio = $mes . '-01';
+            $fim = date('Y-m-d', strtotime("$inicio +1 month"));
+            $st = Database::conectar()->prepare(
+                "SELECT s.descricao, COUNT(*) AS qtd,
+                        SUM(a.preco_base) AS bruto,
+                        SUM(a.preco_base - a.valor_final) AS descontos,
+                        SUM(a.valor_final) AS liquido
+                   FROM agendamentos a
+                   JOIN servicos s ON s.id_servico = a.id_servico
+                  WHERE a.id_barbearia = ? AND a.status = 'concluido'
+                    AND a.data_hora_marcada >= ? AND a.data_hora_marcada < ?
+                  GROUP BY s.id_servico, s.descricao
+                  ORDER BY liquido DESC"
+            );
+            $st->execute([$idBarbearia, $inicio, $fim]);
+            return $st->fetchAll();
+        }
 }

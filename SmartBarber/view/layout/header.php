@@ -1,18 +1,19 @@
 <?php $u = usuario_logado(); $flash = pegar_flash(); ?>
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SmartBarber</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="<?= BASE_URL ?>/assets/css/app.css" rel="stylesheet">
 </head>
-<body class="bg-light">
+<body>
 <a class="visually-hidden-focusable" href="#conteudo">Pular para o conteúdo</a>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4" aria-label="Menu principal">
+<nav class="navbar navbar-expand-lg navbar-dark navbar-barbearia" aria-label="Menu principal">
     <div class="container">
-        <a class="navbar-brand" href="<?= url('painel/index') ?>">✂ SmartBarber</a>
+        <a class="navbar-brand" href="<?= url('painel/index') ?>">💈 SmartBarber</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Abrir ou fechar o menu">
             <span class="navbar-toggler-icon"></span>
@@ -36,13 +37,14 @@
             </ul>
             <?php if ($u): ?>
                 <span class="navbar-text me-3">Olá, <?= e($u['nome']) ?> (<?= e($u['perfil']) ?>)</span>
-                <a class="btn btn-outline-light btn-sm" href="<?= url('auth/sair') ?>">Sair</a>
+                <a class="btn btn-outline-dark btn-sm" href="<?= url('auth/sair') ?>">Sair</a>
             <?php endif; ?>
         </div>
     </div>
 </nav>
+<div class="poste" aria-hidden="true"></div>
 
-<main id="conteudo" class="container pb-5">
+<main id="conteudo" class="container py-4 pb-5">
     <?php if ($flash): ?>
         <div class="alert alert-<?= e($flash['tipo']) ?>" role="alert"><?= e($flash['msg']) ?></div>
     <?php endif; ?>
