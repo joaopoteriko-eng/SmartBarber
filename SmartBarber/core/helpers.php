@@ -41,7 +41,8 @@ function csrf_campo(): string
 
 function csrf_valido(): bool
 {
-    return hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '');
+    $token = $_SESSION['csrf'] ?? '';
+    return $token !== '' && hash_equals($token, (string)($_POST['csrf'] ?? ''));
 }
 
 function so_numeros(string $v): string
